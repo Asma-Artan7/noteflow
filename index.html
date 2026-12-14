@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteFlow — Capture Your Ideas. Organize Your Life.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<aside class="sidebar glass">
+  <div class="brand"><span class="logo"><i class="fa-solid fa-feather-pointed"></i></span><div><b>NoteFlow</b><small>Capture ideas. Organize life.</small></div></div>
+  <nav>
+    <button class="nav active" data-view="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button>
+    <button class="nav" data-view="notes"><i class="fa-solid fa-note-sticky"></i><span>All Notes</span></button>
+    <button class="nav" data-view="editor"><i class="fa-solid fa-pen-to-square"></i><span>Create</span></button>
+    <button class="nav" data-view="favorites"><i class="fa-solid fa-heart"></i><span>Favorites</span></button>
+    <button class="nav" data-view="categories"><i class="fa-solid fa-layer-group"></i><span>Categories</span></button>
+    <button class="nav" data-view="archive"><i class="fa-solid fa-box-archive"></i><span>Archive</span></button>
+    <button class="nav" data-view="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+  </nav>
+</aside>
+<main>
+  <header class="topbar glass">
+    <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" type="search" placeholder="Search notes…" aria-label="Search notes"></div>
+    <button class="icon-btn" id="layoutBtn" title="Grid / List"><i class="fa-solid fa-list"></i></button>
+    <button class="icon-btn" id="themeBtn" title="Dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="btn primary" id="newBtn"><i class="fa-solid fa-plus"></i><span>New note</span></button>
+  </header>
+
+  <section class="view active" id="view-dashboard">
+    <h1>Dashboard</h1><div class="stats" id="stats"></div>
+    <h2>Recent notes</h2><div class="notes" id="recent"></div>
+  </section>
+  <section class="view" id="view-notes"><h1 id="notesTitle">All notes</h1><div class="notes" id="allNotes"></div></section>
+  <section class="view" id="view-editor">
+    <h1 id="edTitle">Create note</h1>
+    <div class="editor glass">
+      <input id="nTitle" class="title-in" placeholder="Note title" maxlength="100">
+      <div class="ed-row">
+        <select id="nCat"><option>Work</option><option>Study</option><option>Personal</option></select>
+        <div class="swatches" id="swatches"></div>
+        <button class="chip" id="edPin"><i class="fa-solid fa-thumbtack"></i> Pin</button>
+        <button class="chip" id="edFav"><i class="fa-regular fa-heart"></i> Favorite</button>
+      </div>
+      <textarea id="nBody" placeholder="Write your note here…"></textarea>
+      <div class="ed-foot"><span id="wc">0 words · 0 characters</span><span id="saved"><i class="fa-solid fa-cloud"></i> Auto-save on</span><button class="btn primary" id="doneBtn">Done</button></div>
+    </div>
+  </section>
+  <section class="view" id="view-favorites"><h1>Favorites</h1><div class="notes" id="favNotes"></div></section>
+  <section class="view" id="view-categories"><h1>Categories</h1><div class="cats" id="catList"></div></section>
+  <section class="view" id="view-archive"><h1>Archive</h1><div class="notes" id="archNotes"></div></section>
+  <section class="view" id="view-settings">
+    <h1>Settings</h1>
+    <div class="panel glass">
+      <div class="row"><div><b>Dark mode</b><p>Switch between light and dark themes.</p></div><button class="btn" id="themeBtn2">Toggle</button></div>
+      <div class="row"><div><b>Export notes</b><p>Download all notes as a JSON file.</p></div><button class="btn" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button></div>
+      <div class="row"><div><b>Delete all notes</b><p>Permanently remove every note.</p></div><button class="btn danger" id="wipeBtn"><i class="fa-solid fa-trash"></i> Delete all</button></div>
+    </div>
+  </section>
+</main>
+<div class="modal" id="viewModal" aria-hidden="true"><div class="sheet glass" id="viewBody"></div></div>
+<div id="toasts"></div>
+<script src="script.js"></script>
+</body>
+</html>
